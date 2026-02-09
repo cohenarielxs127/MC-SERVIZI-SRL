@@ -1,870 +1,343 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#0b1220" />
-  <meta name="description" content="MC SERVIZI SRL — Servizi professionali, affidabilità e risultati misurabili." />
-  <title>MC SERVIZI SRL | Servizi Professionali</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MC SERVIZI SRL | Meccanica di Precisione & Consulenza</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABILI E RESET --- */
+        :root {
+            --primary: #3b82f6;
+            --secondary: #60a5fa;
+            --accent: #fbbf24;
+            --bg-dark: #020617;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-light: #f8fafc;
+        }
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-  <style>
-    :root{
-      --bg: #070b14;
-      --panel: rgba(255,255,255,.06);
-      --panel2: rgba(255,255,255,.09);
-      --text: rgba(255,255,255,.92);
-      --muted: rgba(255,255,255,.70);
-      --line: rgba(255,255,255,.12);
-      --shadow: 0 20px 60px rgba(0,0,0,.55);
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(-45deg, #020617, #0f172a, #1e1b4b, #020617);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
 
-      --a: #00d4ff;  /* accent cyan */
-      --b: #7c3aed;  /* accent violet */
-      --c: #22c55e;  /* accent green */
-      --warn: #fbbf24;
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
 
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --radius-md: 14px;
-      --radius-sm: 12px;
+        /* --- NAVIGAZIONE --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
 
-      --max: 1180px;
-    }
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
 
-    *{ box-sizing:border-box; }
-    html{ scroll-behavior:smooth; }
-    body{
-      margin:0;
-      font-family:"Manrope", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background:
-        radial-gradient(1200px 700px at 15% 10%, rgba(124,58,237,.25), transparent 60%),
-        radial-gradient(900px 600px at 80% 25%, rgba(0,212,255,.22), transparent 55%),
-        radial-gradient(900px 700px at 50% 100%, rgba(34,197,94,.14), transparent 60%),
-        var(--bg);
-      color:var(--text);
-      overflow-x:hidden;
-    }
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 10%;
+            background: radial-gradient(circle at center, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+        }
 
-    a{ color:inherit; text-decoration:none; }
-    img{ max-width:100%; display:block; }
-    .wrap{ width:min(var(--max), calc(100% - 48px)); margin:0 auto; }
+        .hero-content h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
 
-    /* Decorative animated grid + blobs */
-    .bg-grid{
-      position:fixed; inset:0; pointer-events:none; opacity:.25; z-index:-2;
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(ellipse 70% 55% at 50% 20%, black 40%, transparent 80%);
-    }
-    .blob{
-      position:fixed; width:520px; height:520px; border-radius:50%;
-      filter: blur(40px);
-      opacity:.25;
-      z-index:-3; pointer-events:none;
-      animation: floaty 14s ease-in-out infinite;
-    }
-    .blob.one{ left:-140px; top:80px; background: radial-gradient(circle at 30% 30%, var(--b), transparent 60%); }
-    .blob.two{ right:-180px; top:220px; background: radial-gradient(circle at 40% 35%, var(--a), transparent 60%); animation-duration: 18s; }
-    .blob.three{ left:25%; bottom:-200px; background: radial-gradient(circle at 45% 35%, var(--c), transparent 60%); animation-duration: 20s; }
-    @keyframes floaty{
-      0%,100%{ transform: translate3d(0,0,0) scale(1); }
-      50%{ transform: translate3d(20px,-18px,0) scale(1.03); }
-    }
+        .hero-content h1 span {
+            display: block;
+            color: var(--primary);
+            filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.8));
+        }
 
-    /* Top progress bar */
-    .progress{
-      position:fixed; left:0; top:0; height:3px; width:0;
-      background: linear-gradient(90deg, var(--a), var(--b), var(--c));
-      z-index:9999;
-      box-shadow: 0 8px 22px rgba(0,212,255,.25);
-    }
+        .cta-group {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
 
-    /* Header */
-    header{
-      position:sticky; top:0; z-index:1000;
-      backdrop-filter: blur(14px);
-      background: linear-gradient(180deg, rgba(7,11,20,.78), rgba(7,11,20,.35));
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-    .nav{
-      display:flex; align-items:center; justify-content:space-between;
-      padding:14px 0;
-      gap:16px;
-    }
-    .brand{
-      display:flex; align-items:center; gap:12px;
-      min-width: 220px;
-    }
-    .logo{
-      width:42px; height:42px; border-radius:14px;
-      background: linear-gradient(135deg, rgba(0,212,255,.95), rgba(124,58,237,.95));
-      box-shadow: 0 14px 40px rgba(124,58,237,.25);
-      position:relative;
-      overflow:hidden;
-    }
-    .logo:after{
-      content:"";
-      position:absolute; inset:-30%;
-      background: conic-gradient(from 90deg, rgba(255,255,255,.0), rgba(255,255,255,.55), rgba(255,255,255,.0));
-      animation: shine 3.2s linear infinite;
-      opacity:.55;
-    }
-    @keyframes shine{ to{ transform: rotate(360deg); } }
-    .brand h1{
-      font-size:14px; letter-spacing:.12em;
-      text-transform:uppercase; margin:0;
-      color:rgba(255,255,255,.88);
-    }
-    .brand small{ display:block; margin-top:2px; color:var(--muted); letter-spacing:.02em; }
+        .btn {
+            padding: 16px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
 
-    .links{
-      display:flex; align-items:center; gap:18px;
-    }
-    .links a{
-      color:rgba(255,255,255,.76);
-      font-weight:600;
-      font-size:14px;
-      padding:10px 10px;
-      border-radius:12px;
-      transition: transform .2s ease, background .2s ease, color .2s ease;
-    }
-    .links a:hover{ background: rgba(255,255,255,.06); color:rgba(255,255,255,.92); transform: translateY(-1px); }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
 
-    .cta{
-      display:flex; align-items:center; gap:10px;
-      min-width: 260px;
-      justify-content:flex-end;
-    }
-    .btn{
-      display:inline-flex; align-items:center; justify-content:center;
-      gap:10px;
-      padding:12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.06);
-      color: rgba(255,255,255,.9);
-      font-weight:800;
-      font-size:14px;
-      transition: transform .2s ease, background .2s ease, border-color .2s ease;
-      box-shadow: 0 14px 40px rgba(0,0,0,.25);
-      cursor:pointer;
-    }
-    .btn:hover{ transform: translateY(-2px); background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.22); }
-    .btn.primary{
-      border: 1px solid rgba(0,212,255,.35);
-      background: linear-gradient(135deg, rgba(0,212,255,.22), rgba(124,58,237,.18));
-    }
-    .pill{
-      display:none;
-      padding:10px 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.06);
-      cursor:pointer;
-      font-weight:800;
-    }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.5);
+        }
 
-    /* Hero */
-    .hero{
-      padding: 46px 0 28px;
-    }
-    .hero-grid{
-      display:grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-    .kicker{
-      display:inline-flex; align-items:center; gap:10px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.05);
-      color: rgba(255,255,255,.82);
-      font-weight:700;
-      letter-spacing:.02em;
-      width: fit-content;
-    }
-    .dot{
-      width:10px; height:10px; border-radius:50%;
-      background: var(--c);
-      box-shadow: 0 0 0 6px rgba(34,197,94,.12);
-    }
-    .headline{
-      margin: 16px 0 10px;
-      font-size: clamp(34px, 4vw, 54px);
-      line-height:1.05;
-      letter-spacing:-.02em;
-    }
-    .grad{
-      background: linear-gradient(90deg, rgba(255,255,255,.96), rgba(0,212,255,.92), rgba(124,58,237,.92));
-      -webkit-background-clip:text;
-      background-clip:text;
-      color: transparent;
-    }
-    .sub{
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 16px;
-      line-height:1.65;
-      max-width: 58ch;
-    }
-    .hero-actions{
-      display:flex; gap:12px; flex-wrap:wrap;
-      margin: 18px 0 22px;
-    }
-    .micro{
-      display:flex; gap:14px; flex-wrap:wrap;
-      margin-top: 12px;
-      color: rgba(255,255,255,.75);
-      font-weight:700;
-      font-size: 13px;
-    }
-    .micro span{
-      display:inline-flex; align-items:center; gap:8px;
-      padding: 9px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.05);
-    }
-    .micro i{
-      width: 10px; height:10px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--a), var(--b));
-      display:inline-block;
-    }
+        /* --- DESCRIZIONE MECCANICA --- */
+        .mechanic-info {
+            padding: 100px 10%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
 
-    /* Showcase card */
-    .showcase{
-      border-radius: var(--radius-xl);
-      border: 1px solid rgba(255,255,255,.12);
-      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
-      box-shadow: var(--shadow);
-      overflow:hidden;
-      position:relative;
-      min-height: 420px;
-    }
-    .showcase:before{
-      content:"";
-      position:absolute; inset:-2px;
-      background: radial-gradient(600px 260px at 60% 0%, rgba(0,212,255,.22), transparent 60%),
-                  radial-gradient(500px 260px at 20% 100%, rgba(124,58,237,.20), transparent 60%);
-      pointer-events:none;
-    }
-    .shots{
-      position:absolute; inset:0;
-      display:grid;
-      grid-template-rows: 1fr 1fr;
-      gap: 12px;
-      padding: 14px;
-    }
-    .shot{
-      border-radius: 18px;
-      border: 1px solid rgba(255,255,255,.10);
-      overflow:hidden;
-      position:relative;
-      background: rgba(0,0,0,.2);
-      transform: translateZ(0);
-    }
-    .shot img{
-      width:100%; height:100%;
-      object-fit: cover;
-      filter: saturate(1.05) contrast(1.03);
-      transform: scale(1.03);
-    }
-    .shot:after{
-      content:"";
-      position:absolute; inset:0;
-      background: linear-gradient(180deg, rgba(7,11,20,.10), rgba(7,11,20,.60));
-    }
-    .badge{
-      position:absolute; left:16px; bottom:16px;
-      padding: 10px 12px;
-      border-radius: 999px;
-      background: rgba(7,11,20,.55);
-      border: 1px solid rgba(255,255,255,.14);
-      backdrop-filter: blur(10px);
-      display:flex; align-items:center; gap:10px;
-      font-weight:800;
-      color: rgba(255,255,255,.88);
-    }
-    .pulse{
-      width:10px; height:10px; border-radius:50%;
-      background: var(--warn);
-      box-shadow: 0 0 0 0 rgba(251,191,36,.0);
-      animation: pulse 1.9s ease-out infinite;
-    }
-    @keyframes pulse{
-      0%{ box-shadow: 0 0 0 0 rgba(251,191,36,.0); }
-      25%{ box-shadow: 0 0 0 10px rgba(251,191,36,.12); }
-      100%{ box-shadow: 0 0 0 26px rgba(251,191,36,0); }
-    }
+        .mechanic-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
 
-    /* Sections */
-    section{ padding: 44px 0; }
-    .section-title{
-      display:flex; align-items:flex-end; justify-content:space-between; gap:16px;
-      margin-bottom: 18px;
-    }
-    .section-title h2{
-      margin:0;
-      font-size: 24px;
-      letter-spacing:-.01em;
-    }
-    .section-title p{
-      margin:0;
-      color: var(--muted);
-      max-width: 62ch;
-      line-height:1.55;
-    }
+        .mechanic-image img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s;
+        }
 
-    .grid3{
-      display:grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .card{
-      border-radius: var(--radius-lg);
-      border: 1px solid rgba(255,255,255,.12);
-      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
-      padding: 18px;
-      box-shadow: 0 20px 60px rgba(0,0,0,.25);
-      position:relative;
-      overflow:hidden;
-      transform: translateZ(0);
-      transition: transform .25s ease, border-color .25s ease, background .25s ease;
-    }
-    .card:hover{
-      transform: translateY(-4px);
-      border-color: rgba(255,255,255,.18);
-      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.05));
-    }
-    .icon{
-      width:44px; height:44px; border-radius: 16px;
-      display:grid; place-items:center;
-      background: linear-gradient(135deg, rgba(0,212,255,.22), rgba(124,58,237,.18));
-      border: 1px solid rgba(255,255,255,.12);
-      margin-bottom: 12px;
-      box-shadow: 0 14px 34px rgba(0,0,0,.25);
-    }
-    .card h3{ margin:0 0 8px; font-size: 16px; letter-spacing:-.01em; }
-    .card p{ margin:0; color: var(--muted); line-height:1.6; font-size: 14px; }
+        .mechanic-image:hover img {
+            transform: scale(1.05);
+        }
 
-    .stats{
-      margin-top: 14px;
-      display:grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 14px;
-      align-items: stretch;
-    }
-    .stat-card{
-      border-radius: var(--radius-xl);
-      border: 1px solid rgba(255,255,255,.12);
-      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
-      padding: 18px;
-      box-shadow: var(--shadow);
-      overflow:hidden;
-      position:relative;
-    }
-    .stat-card:before{
-      content:"";
-      position:absolute; inset:-2px;
-      background: radial-gradient(520px 220px at 30% 0%, rgba(0,212,255,.18), transparent 60%),
-                  radial-gradient(520px 240px at 90% 100%, rgba(124,58,237,.16), transparent 60%);
-      pointer-events:none;
-    }
-    .stat-top{
-      display:flex; align-items:center; justify-content:space-between; gap:12px;
-      position:relative;
-    }
-    .stat-top b{
-      font-size: 14px; letter-spacing:.12em; text-transform:uppercase; color: rgba(255,255,255,.78);
-    }
-    .stat-top span{
-      font-weight:800; font-size:12px; color: rgba(255,255,255,.84);
-      padding: 8px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.05);
-    }
-    .big{
-      font-size: clamp(28px, 3vw, 40px);
-      margin: 12px 0 6px;
-      letter-spacing:-.02em;
-      position:relative;
-    }
-    .stat-card p{ position:relative; color: var(--muted); margin:0; line-height:1.6; }
+        /* --- TOOLS GRID --- */
+        .tools-section {
+            padding: 100px 10%;
+            background: rgba(15, 23, 42, 0.5);
+        }
 
-    /* Contact */
-    .contact{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      align-items: stretch;
-    }
-    .contact .card{ height:100%; }
-    .contact-list{
-      display:flex; flex-direction:column; gap:10px; margin-top: 10px;
-    }
-    .contact-item{
-      display:flex; align-items:center; justify-content:space-between; gap:10px;
-      padding: 12px 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.05);
-    }
-    .contact-item strong{ font-size: 13px; color: rgba(255,255,255,.86); }
-    .contact-item a{
-      font-weight:800; font-size:13px;
-      color: rgba(255,255,255,.92);
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.12);
-      transition: transform .2s ease;
-      text-align:right;
-      white-space:nowrap;
-    }
-    .contact-item a:hover{ transform: translateY(-2px); }
+        .section-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
 
-    form{
-      display:grid; gap:10px;
-      margin-top: 10px;
-    }
-    input, textarea{
-      width:100%;
-      padding: 12px 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(7,11,20,.45);
-      color: rgba(255,255,255,.92);
-      outline: none;
-      font: inherit;
-    }
-    textarea{ min-height: 120px; resize: vertical; }
-    input:focus, textarea:focus{
-      border-color: rgba(0,212,255,.40);
-      box-shadow: 0 0 0 6px rgba(0,212,255,.10);
-    }
-    .form-row{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap:10px;
-    }
-    .note{
-      color: rgba(255,255,255,.70);
-      font-size: 12px;
-      line-height:1.5;
-      margin-top: 10px;
-    }
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
 
-    /* Footer */
-    footer{
-      padding: 30px 0 40px;
-      border-top: 1px solid rgba(255,255,255,.10);
-      color: rgba(255,255,255,.70);
-    }
-    .foot{
-      display:flex; align-items:center; justify-content:space-between; gap:12px;
-      flex-wrap:wrap;
-    }
-    .mini-links{ display:flex; gap:12px; flex-wrap:wrap; }
-    .mini-links a{
-      padding: 8px 10px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.04);
-    }
+        .tool-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
 
-    /* Reveal animation */
-    .reveal{
-      opacity:0;
-      transform: translateY(14px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-    .reveal.in{
-      opacity:1;
-      transform: translateY(0);
-    }
+        .tool-card:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-15px);
+        }
 
-    /* Mobile */
-    @media (max-width: 980px){
-      .hero-grid{ grid-template-columns: 1fr; }
-      .showcase{ min-height: 380px; }
-      .grid3{ grid-template-columns: 1fr; }
-      .stats{ grid-template-columns: 1fr; }
-      .contact{ grid-template-columns: 1fr; }
-      .cta{ min-width:auto; }
-      .links{ display:none; }
-      .pill{ display:inline-flex; }
-    }
+        .tool-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: transform 0.6s ease;
+        }
 
-    /* Reduced motion */
-    @media (prefers-reduced-motion: reduce){
-      *{ animation: none !important; transition: none !important; scroll-behavior:auto !important; }
-      .blob{ display:none; }
-    }
-  </style>
+        .tool-card:hover .tool-icon {
+            transform: rotateY(360deg);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 80px 10% 40px;
+            background: #020617;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .contact-box h4 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .contact-link {
+            display: block;
+            color: #94a3b8;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .contact-link:hover {
+            color: var(--accent);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 968px) {
+            .mechanic-info { grid-template-columns: 1fr; text-align: center; }
+            .hero-content h1 { font-size: 3rem; }
+        }
+    </style>
 </head>
-
 <body>
-  <div class="progress" id="progress"></div>
-  <div class="bg-grid"></div>
-  <div class="blob one"></div>
-  <div class="blob two"></div>
-  <div class="blob three"></div>
 
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#top" aria-label="MC SERVIZI SRL Home">
-        <div class="logo" aria-hidden="true"></div>
-        <div>
-          <h1>MC SERVIZI SRL</h1>
-          <small>Servizi professionali • Qualità • Affidabilità</small>
-        </div>
-      </a>
+    <nav>
+        <div class="logo">MC SERVIZI SRL</div>
+        <div style="font-weight: bold; color: var(--accent);">MANUTENZIONE 4.0</div>
+    </nav>
 
-      <nav class="links" aria-label="Navigazione">
-        <a href="#servizi">Servizi</a>
-        <a href="#metodo">Metodo</a>
-        <a href="#contatti">Contatti</a>
-      </nav>
-
-      <div class="cta">
-        <button class="pill" id="menuBtn" aria-label="Apri menu">Menu</button>
-        <a class="btn" href="tel:+393508537272" aria-label="Chiama MC SERVIZI SRL">📞 Chiama</a>
-        <a class="btn primary" href="#contatti" aria-label="Richiedi un preventivo">✨ Preventivo</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Mobile menu (simple + elegant) -->
-  <div id="mobileMenu" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:999; backdrop-filter:blur(10px);">
-    <div class="wrap" style="padding:18px 0;">
-      <div class="card" style="padding:14px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
-          <strong style="letter-spacing:.12em; text-transform:uppercase;">Navigazione</strong>
-          <button class="btn" id="closeMenu">Chiudi</button>
-        </div>
-        <div style="display:grid; gap:10px; margin-top:12px;">
-          <a class="btn" href="#servizi">Servizi</a>
-          <a class="btn" href="#metodo">Metodo</a>
-          <a class="btn primary" href="#contatti">Contatti</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <main id="top">
-    <div class="wrap hero">
-      <div class="hero-grid">
-        <div class="reveal">
-          <div class="kicker"><span class="dot"></span> Soluzioni su misura, risultati concreti</div>
-          <h2 class="headline">
-            Il tuo partner per <span class="grad">servizi affidabili</span><br/>
-            con standard professionali.
-          </h2>
-          <p class="sub">
-            MC SERVIZI SRL unisce organizzazione, cura dei dettagli e comunicazione chiara.
-            Un’esperienza premium, semplice da avviare: ci contatti, analizziamo, pianifichiamo e consegniamo.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn primary" href="#contatti">Richiedi un preventivo</a>
-            <a class="btn" href="mailto:maurizio@mcservizisrl.in.net?subject=Richiesta%20informazioni%20-%20MC%20SERVIZI%20SRL">Invia email</a>
-            <a class="btn" href="tel:+393508537272">Chiamaci ora</a>
-          </div>
-
-          <div class="micro" aria-label="Punti di forza">
-            <span><i></i> Rapidità di risposta</span>
-            <span><i></i> Qualità controllata</span>
-            <span><i></i> Team organizzato</span>
-          </div>
-        </div>
-
-        <aside class="showcase reveal" aria-label="Immagini di presentazione">
-          <div class="shots">
-            <div class="shot" title="MC SERVIZI SRL">
-              <img alt="Immagine di copertina MC SERVIZI SRL" src="https://i.ytimg.com/vi/7uJ8BMEv9b0/maxresdefault.jpg" loading="lazy">
-              <div class="badge"><span class="pulse"></span> Operatività • Precisione • Cura</div>
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-aos="zoom-out">L'Anima della <span>Meccanica</span></h1>
+            <p data-aos="fade-up" data-aos-delay="300" style="font-size: 1.4rem; color: #94a3b8; max-width: 800px; margin: 0 auto;">
+                Ingegneria, precisione e soluzioni strategiche per l'industria moderna. 
+                Sincronizziamo il tuo business con la tecnologia del futuro.
+            </p>
+            <div class="cta-group" data-aos="fade-up" data-aos-delay="500">
+                <a href="#contatti" class="btn btn-primary">Richiedi Intervento</a>
+                <a href="tel:393508537272" class="btn" style="border: 1px solid white; color: white;">Chiamata Diretta</a>
             </div>
-            <div class="shot" title="MC SERVIZI SRL">
-              <img alt="Logo o immagine profilo MC SERVIZI SRL" src="https://yt3.googleusercontent.com/3Xoc7Z9ScMgfCP4bdgLNhJhJSCQasNtbBx1Ii9QWsDk37UeN9MrD9t0w955pNhbPNAFQ44G9PtU=s900-c-k-c0x00ffffff-no-rj" loading="lazy">
-              <div class="badge"><span class="pulse"></span> Standard professionali</div>
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      <div class="stats">
-        <div class="stat-card reveal">
-          <div class="stat-top">
-            <b>Approccio</b>
-            <span>Trasparente & misurabile</span>
-          </div>
-          <div class="big">Dalla richiesta alla consegna</div>
-          <p>
-            Pianificazione, esecuzione e controllo qualità: un flusso ordinato che riduce imprevisti e migliora i risultati.
-          </p>
         </div>
-
-        <div class="stat-card reveal">
-          <div class="stat-top">
-            <b>Valore</b>
-            <span>Focus sul cliente</span>
-          </div>
-          <div class="big">+ Affidabilità</div>
-          <p>
-            Comunicazione rapida, interventi puntuali e attenzione ai dettagli: ciò che conta davvero nel quotidiano.
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <section id="servizi">
-      <div class="wrap">
-        <div class="section-title reveal">
-          <div>
-            <h2>Servizi</h2>
-            <p>Una base solida e professionale, con possibilità di personalizzazione secondo le tue esigenze.</p>
-          </div>
-        </div>
-
-        <div class="grid3">
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true">🧼</div>
-            <h3>Pulizie & Igiene</h3>
-            <p>Interventi accurati con standard elevati, per ambienti ordinati, puliti e accoglienti.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true">🛠️</div>
-            <h3>Manutenzione</h3>
-            <p>Supporto operativo e piccole manutenzioni per mantenere le strutture sempre efficienti.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true">🏢</div>
-            <h3>Facility Services</h3>
-            <p>Gestione coordinata dei servizi: controllo, organizzazione e reportistica semplice.</p>
-          </article>
-        </div>
-      </div>
     </section>
 
-    <section id="metodo">
-      <div class="wrap">
-        <div class="section-title reveal">
-          <div>
-            <h2>Il nostro metodo</h2>
-            <p>Un percorso chiaro in 4 fasi: così ottieni risultati prevedibili, senza complicazioni.</p>
-          </div>
+    <section class="mechanic-info">
+        <div class="mechanic-image" data-aos="fade-right">
+            <img src="https://i.ytimg.com/vi/7uJ8BMEv9b0/maxresdefault.jpg" alt="Officina Meccanica">
         </div>
-
-        <div class="grid3">
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true">1️⃣</div>
-            <h3>Ascolto</h3>
-            <p>Raccogliamo esigenze, priorità e obiettivi. Niente supposizioni: solo informazioni utili.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true">2️⃣</div>
-            <h3>Piano operativo</h3>
-            <p>Definiamo attività, tempi e standard. Un piano semplice da capire e da verificare.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true">3️⃣</div>
-            <h3>Esecuzione</h3>
-            <p>Interventi puntuali, team organizzato, attenzione ai dettagli e alle aree critiche.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true">4️⃣</div>
-            <h3>Controllo qualità</h3>
-            <p>Verifica finale e miglioramento continuo: la qualità non è un caso, è un processo.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true">⚡</div>
-            <h3>Velocità</h3>
-            <p>Risposte rapide e organizzazione: meno attese, più efficienza.</p>
-          </article>
-
-          <article class="card reveal">
-            <div class="icon" aria-hidden="true">🔒</div>
-            <h3>Affidabilità</h3>
-            <p>Serietà, chiarezza e continuità: il tuo servizio deve funzionare ogni giorno.</p>
-          </article>
-        </div>
-
-        <div class="card reveal" style="margin-top:14px; display:grid; grid-template-columns: 1fr 1fr; gap:14px; align-items:center;">
-          <div>
-            <h3 style="margin:0 0 8px;">Un dettaglio che fa la differenza</h3>
-            <p style="margin:0; color:var(--muted); line-height:1.6;">
-              Usiamo un design “pulito e premium” anche nel modo di lavorare: processi chiari, comunicazione semplice,
-              e obiettivi misurabili. Se vuoi, possiamo creare una proposta personalizzata per il tuo contesto.
+        <div data-aos="fade-left">
+            <h2 style="font-family: 'Orbitron'; font-size: 2.5rem; margin-bottom: 25px; color: var(--primary);">Meccanica Servizi</h2>
+            <p style="margin-bottom: 20px; color: #cbd5e1; font-size: 1.1rem;">
+                Siamo specializzati nella **manutenzione di impianti industriali complessi** e nella fornitura di componenti meccanici di alta precisione. 
+                La nostra missione è abbattere i tempi di fermo macchina attraverso una diagnostica avanzata.
             </p>
-            <div class="hero-actions" style="margin:14px 0 0;">
-              <a class="btn primary" href="#contatti">Parliamone</a>
-              <a class="btn" href="tel:+393508537272">📞 +39 350 853 7272</a>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px;">
+                    <strong style="color: var(--accent);">01. Diagnosi</strong>
+                    <p style="font-size: 0.9rem;">Analisi vibrazionale e termografica.</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px;">
+                    <strong style="color: var(--accent);">02. Riparazione</strong>
+                    <p style="font-size: 0.9rem;">Interventi rapidi on-site 24/7.</p>
+                </div>
             </div>
-          </div>
-          <div class="shot" style="height: 260px;">
-            <img alt="Immagine aggiuntiva" src="https://avatars.mds.yandex.net/i?id=852ec60f4992e968f971d9a5c8449a20c04e8793-8209870-images-thumbs&n=13" loading="lazy">
-            <div class="badge"><span class="pulse"></span> Cura dei dettagli</div>
-          </div>
         </div>
-      </div>
     </section>
 
-    <section id="contatti">
-      <div class="wrap">
-        <div class="section-title reveal">
-          <div>
-            <h2>Contatti</h2>
-            <p>Scrivici o chiamaci: rispondiamo velocemente e ti aiutiamo a scegliere la soluzione migliore.</p>
-          </div>
-        </div>
-
-        <div class="contact">
-          <div class="card reveal">
-            <h3 style="margin:0 0 8px;">Canali diretti</h3>
-            <p style="margin:0; color:var(--muted); line-height:1.6;">
-              Preferisci un contatto rapido? Usa i pulsanti qui sotto.
-            </p>
-
-            <div class="contact-list" aria-label="Informazioni di contatto">
-              <div class="contact-item">
-                <strong>Email</strong>
-                <a href="mailto:maurizio@mcservizisrl.in.net">maurizio@mcservizisrl.in.net</a>
-              </div>
-              <div class="contact-item">
-                <strong>Telefono</strong>
-                <a href="tel:+393508537272">+39 350 853 7272</a>
-              </div>
+    <section class="tools-section">
+        <h2 class="section-title" data-aos="fade-up">Tecnologie Avanzate</h2>
+        <div class="tools-grid">
+            <div class="tool-card" data-aos="flip-up">
+                <div class="tool-icon">⚙️</div>
+                <h3>Sistemi CNC</h3>
+                <p>Lavorazioni meccaniche assistite dal computer per tolleranze infinitesimali.</p>
             </div>
-
-            <p class="note">
-              *Consiglio: se ci scrivi via email, inserisci in oggetto “Preventivo” e nel messaggio il tipo di servizio richiesto.
-            </p>
-          </div>
-
-          <div class="card reveal">
-            <h3 style="margin:0 0 8px;">Richiedi informazioni</h3>
-            <p style="margin:0; color:var(--muted); line-height:1.6;">
-              Compila il modulo: si aprirà la tua email con il messaggio già pronto.
-            </p>
-
-            <form id="contactForm">
-              <div class="form-row">
-                <input required name="nome" placeholder="Nome e Cognome" autocomplete="name" />
-                <input required name="azienda" placeholder="Azienda (opzionale)" />
-              </div>
-              <div class="form-row">
-                <input required name="email" type="email" placeholder="La tua email" autocomplete="email" />
-                <input name="telefono" placeholder="Telefono (opzionale)" autocomplete="tel" />
-              </div>
-              <textarea required name="messaggio" placeholder="Descrivi la tua richiesta (servizio, città, tempistiche, dettagli)…"></textarea>
-
-              <button class="btn primary" type="submit">Invia richiesta</button>
-            </form>
-
-            <p class="note">
-              Questo sito è un template: puoi cambiare testi, servizi e immagini quando vuoi.
-            </p>
-          </div>
+            <div class="tool-card" data-aos="flip-up" data-aos-delay="200">
+                <div class="tool-icon">🛠️</div>
+                <h3>Revamping</h3>
+                <p>Aggiornamento tecnologico di vecchi macchinari per l'industria 4.0.</p>
+            </div>
+            <div class="tool-card" data-aos="flip-up" data-aos-delay="400">
+                <div class="tool-icon">📐</div>
+                <h3>Progettazione CAD</h3>
+                <p>Sviluppo modelli 3D e prototipazione rapida di componenti critici.</p>
+            </div>
         </div>
-      </div>
     </section>
 
-    <footer>
-      <div class="wrap foot">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <div class="logo" aria-hidden="true" style="width:34px; height:34px; border-radius:12px;"></div>
-          <div>
-            <div style="font-weight:800; color:rgba(255,255,255,.86);">MC SERVIZI SRL</div>
-            <div style="font-size:12px;">© <span id="year"></span> — Tutti i diritti riservati</div>
-          </div>
+    <footer id="contatti">
+        <div class="footer-content">
+            <div class="contact-box">
+                <h4>MC SERVIZI SRL</h4>
+                <p style="color: #64748b;">Eccellenza meccanica e consulenza tecnica al servizio dell'impresa.</p>
+                <img src="https://avatars.mds.yandex.net/i?id=852ec60f4992e968f971d9a5c8449a20c04e8793-8209870-images-thumbs&n=13" 
+                     style="width: 120px; margin-top: 20px; border-radius: 10px; opacity: 0.7;">
+            </div>
+            <div class="contact-box">
+                <h4>CONTATTI</h4>
+                <a href="mailto:maurizio@mcservizisrl.in.net" class="contact-link">📧 maurizio@mcservizisrl.in.net</a>
+                <a href="tel:+393508537272" class="contact-link">📞 +39 350 853 7272</a>
+                <p class="contact-link">📍 Sede Operativa: Italia</p>
+            </div>
+            <div class="contact-box">
+                <h4>ORARI</h4>
+                <p style="color: #94a3b8;">Lun - Ven: 08:00 - 18:00</p>
+                <p style="color: #94a3b8;">Emergenze: H24</p>
+            </div>
         </div>
-
-        <div class="mini-links">
-          <a href="#top">Torna su</a>
-          <a href="mailto:maurizio@mcservizisrl.in.net">Email</a>
-          <a href="tel:+393508537272">Telefono</a>
+        <div style="text-align: center; border-top: 1px solid #1e293b; padding-top: 30px; font-size: 0.8rem; color: #475569;">
+            © 2024 MC SERVIZI SRL | P.IVA in corso | Creato per l'Eccellenza
         </div>
-      </div>
     </footer>
-  </main>
 
-  <script>
-    // Year
-    document.getElementById("year").textContent = new Date().getFullYear();
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inizializzazione animazioni
+        AOS.init({
+            duration: 1000,
+            once: false,
+            mirror: true
+        });
 
-    // Scroll progress bar
-    const progress = document.getElementById("progress");
-    const onScroll = () => {
-      const h = document.documentElement;
-      const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight);
-      progress.style.width = (scrolled * 100).toFixed(2) + "%";
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    // Reveal on scroll
-    const els = document.querySelectorAll(".reveal");
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) e.target.classList.add("in");
-      });
-    }, { threshold: 0.12 });
-    els.forEach(el => io.observe(el));
-
-    // Contact form -> mailto builder (no backend)
-    const form = document.getElementById("contactForm");
-    form.addEventListener("submit", (ev) => {
-      ev.preventDefault();
-      const data = new FormData(form);
-      const nome = (data.get("nome") || "").toString().trim();
-      const azienda = (data.get("azienda") || "").toString().trim();
-      const email = (data.get("email") || "").toString().trim();
-      const telefono = (data.get("telefono") || "").toString().trim();
-      const messaggio = (data.get("messaggio") || "").toString().trim();
-
-      const subject = encodeURIComponent("Richiesta informazioni / Preventivo — MC SERVIZI SRL");
-      const body = encodeURIComponent(
-        `Ciao MC SERVIZI SRL,\n\n` +
-        `Mi chiamo: ${nome}\n` +
-        `Azienda: ${azienda || "-"}\n` +
-        `Email: ${email}\n` +
-        `Telefono: ${telefono || "-"}\n\n` +
-        `Richiesta:\n${messaggio}\n\n` +
-        `Grazie!`
-      );
-
-      window.location.href = `mailto:maurizio@mcservizisrl.in.net?subject=${subject}&body=${body}`;
-    });
-
-    // Mobile menu
-    const menuBtn = document.getElementById("menuBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
-    const closeMenu = document.getElementById("closeMenu");
-
-    const openMenu = () => { mobileMenu.style.display = "block"; document.body.style.overflow = "hidden"; };
-    const hideMenu = () => { mobileMenu.style.display = "none"; document.body.style.overflow = ""; };
-
-    menuBtn?.addEventListener("click", openMenu);
-    closeMenu?.addEventListener("click", hideMenu);
-    mobileMenu?.addEventListener("click", (e) => { if (e.target === mobileMenu) hideMenu(); });
-
-    // Close menu when clicking a link inside it
-    mobileMenu?.querySelectorAll("a").forEach(a => a.addEventListener("click", hideMenu));
-  </script>
+        // Effetto scorrimento Navbar
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.padding = '10px 5%';
+                nav.style.background = 'rgba(2, 6, 23, 0.95)';
+            } else {
+                nav.style.padding = '20px 5%';
+                nav.style.background = 'rgba(2, 6, 23, 0.8)';
+            }
+        });
+    </script>
 </body>
 </html>
